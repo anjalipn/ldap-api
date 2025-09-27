@@ -1,0 +1,18 @@
+spring:
+  ldap:
+    urls: ldap://localhost:389
+    base: dc=example,dc=com
+    username: cn=admin,dc=example,dc=com
+    password: admin
+    base-environment:
+      java.naming.security.authentication: simple
+      java.naming.security.principal: cn=admin,dc=example,dc=com
+      java.naming.security.credentials: admin
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.example.ldapapi: DEBUG
+    org.springframework.ldap: DEBUG
